@@ -1,0 +1,11 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Files",
+      "transformation": { "fields": ["index", "status", "fileName", "fileUrl", "contentType", "bytes", "width", "height", "error", "note", "url"] },
+      "display": { "component": "table", "properties": { "fileUrl": { "label": "Saved file", "format": "link" }, "url": { "label": "Address", "format": "link" }, "bytes": { "label": "Bytes", "format": "number" } } }
+    }
+  }
+}

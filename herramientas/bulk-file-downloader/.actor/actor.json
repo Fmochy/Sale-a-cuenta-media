@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "bulk-file-image-downloader",
+  "title": "Bulk File & Image Downloader: Resize, WebP, ZIP",
+  "description": "Download files from a list of URLs or from another Actor's dataset. Resize images, convert them to WebP, JPEG, PNG or AVIF, name them by SKU or any field, remove duplicates and get a ZIP.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 4096,
+  "defaultMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": { "dataset": "./dataset_schema.json" },
+  "dockerfile": "./Dockerfile",
+  "readme": "../README.md"
+}

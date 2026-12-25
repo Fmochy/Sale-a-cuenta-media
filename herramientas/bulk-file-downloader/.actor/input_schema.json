@@ -1,0 +1,24 @@
+{
+  "title": "Bulk File & Image Downloader",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": { "title": "File addresses", "type": "array", "editor": "stringList", "description": "Direct links to the files, one per line.", "prefill": ["https://www.python.org/static/img/python-logo.png"], "items": { "type": "string" } },
+    "datasetId": { "title": "Or a dataset", "type": "string", "editor": "resourcePicker", "resourceType": "dataset", "resourcePermissions": ["READ"], "description": "Results of another Actor that contain file addresses. You can use it together with the list above." },
+    "urlField": { "title": "Dataset field with the address", "type": "string", "editor": "textfield", "default": "url", "description": "Use dots for nested fields. Lists work too: images.url takes every image of every row." },
+    "fileNameTemplate": { "title": "File name", "type": "string", "editor": "textfield", "default": "{name}", "description": "You can use {name}, {index}, {host}, {hash} and {field:sku}, where sku is any field of the dataset row. The extension is added for you. Example: {field:sku}-{index}" },
+    "imageFormat": { "title": "Convert images to", "type": "string", "editor": "select", "enum": ["original", "webp", "jpeg", "png", "avif"], "enumTitles": ["Keep the original format", "WebP", "JPEG", "PNG", "AVIF"], "default": "original", "description": "Other files are not touched. Animated images stay as they are.", "sectionCaption": "Images" },
+    "maxWidth": { "title": "Maximum width", "type": "integer", "unit": "pixels", "minimum": 1, "maximum": 20000, "description": "Larger images are reduced and keep their proportions. Smaller ones are never enlarged." },
+    "maxHeight": { "title": "Maximum height", "type": "integer", "unit": "pixels", "minimum": 1, "maximum": 20000, "description": "Works together with the maximum width." },
+    "imageQuality": { "title": "Image quality", "type": "integer", "minimum": 1, "maximum": 100, "default": 82, "description": "For WebP, JPEG and AVIF." },
+    "createZip": { "title": "Create a ZIP", "type": "boolean", "default": false, "description": "Puts all saved files in a ZIP. Above 100 MB it is split into several.", "sectionCaption": "Output" },
+    "skipDuplicates": { "title": "Save identical files once", "type": "boolean", "default": true, "description": "Compares the content, not the address." },
+    "fileTypes": { "title": "Only these types", "type": "array", "editor": "select", "items": { "type": "string", "enum": ["image", "video", "audio", "pdf", "archive", "other"], "enumTitles": ["Images", "Video", "Audio", "PDF", "ZIP and other archives", "Other files"] }, "uniqueItems": true, "description": "Leave empty to save everything.", "sectionCaption": "Limits" },
+    "maxFiles": { "title": "Maximum number of addresses", "type": "integer", "minimum": 1, "description": "Useful for a small test before a large run." },
+    "maxFileSizeMb": { "title": "Maximum size per file", "type": "integer", "unit": "MB", "minimum": 1, "maximum": 200, "default": 50, "description": "Larger files are reported as failed." },
+    "allowWebPages": { "title": "Save web pages too", "type": "boolean", "default": false, "description": "When this is off, a login or error page sent in place of a file is reported as failed." },
+    "referer": { "title": "Referer header", "type": "string", "editor": "textfield", "description": "Some sites only serve their files when this is set to their own address.", "sectionCaption": "Connection" },
+    "maxConcurrency": { "title": "Downloads at the same time", "type": "integer", "minimum": 1, "maximum": 30, "default": 10, "description": "At most 4 at a time go to the same site." },
+    "maxRetries": { "title": "Retries per file", "type": "integer", "minimum": 0, "maximum": 6, "default": 3, "description": "For temporary problems only. A file that does not exist is not retried." }
+  }
+}
