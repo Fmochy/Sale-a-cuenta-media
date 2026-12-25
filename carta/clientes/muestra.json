@@ -1,0 +1,25 @@
+{
+ "nombre": "Taberna de Muestra",
+ "lema": {"es":"Cocina de mercado y vinos de la tierra","en":"Market cooking and local wines","fr":"Cuisine du marché et vins du terroir","de":"Marktküche und Weine der Region","it":"Cucina di mercato e vini del territorio"},
+ "direccion": "Plaza Mayor, 1",
+ "telefono": "555 010 010",
+ "color": "#123f9c",
+ "acento": "#d8321f",
+ "url": "https://claude.ai/artifact/M53eUuUU359G6xNP35b1b8",
+ "ejemplo": true,
+ "secciones": [
+  {"t":{"es":"Para picar","en":"To share","fr":"À partager","de":"Zum Teilen","it":"Da condividere"},"platos":[
+   {"n":{"es":"Croquetas de jamón","en":"Ham croquettes","fr":"Croquettes au jambon","de":"Schinkenkroketten","it":"Crocchette di prosciutto"},"d":{"es":"Seis unidades, bechamel casera","en":"Six pieces, homemade béchamel","fr":"Six pièces, béchamel maison","de":"Sechs Stück, hausgemachte Béchamel","it":"Sei pezzi, besciamella fatta in casa"},"p":"9,50","a":["gluten","huevo","leche"]},
+   {"n":{"es":"Boquerones fritos","en":"Fried anchovies","fr":"Anchois frits","de":"Frittierte Sardellen","it":"Alici fritte"},"d":{"es":"Con limón y harina de trigo","en":"With lemon, in wheat flour","fr":"Au citron, farine de blé","de":"Mit Zitrone, in Weizenmehl","it":"Con limone, in farina di grano"},"p":"11,00","a":["gluten","pescado"]},
+   {"n":{"es":"Ensaladilla con gambas","en":"Potato salad with prawns","fr":"Salade de pommes de terre aux crevettes","de":"Kartoffelsalat mit Garnelen","it":"Insalata di patate con gamberi"},"d":{"es":"Patata, mayonesa, atún y gambas","en":"Potato, mayonnaise, tuna and prawns","fr":"Pomme de terre, mayonnaise, thon et crevettes","de":"Kartoffeln, Mayonnaise, Thunfisch und Garnelen","it":"Patate, maionese, tonno e gamberi"},"p":"8,50","a":["crustaceos","huevo","pescado"]},
+   {"n":{"es":"Pimientos de Padrón","en":"Padrón peppers","fr":"Piments de Padrón","de":"Padrón-Paprika","it":"Peperoni di Padrón"},"d":{"es":"Fritos en freidora aparte, con sal gorda","en":"Fried in a separate fryer, with coarse salt","fr":"Frits dans une friteuse à part, gros sel","de":"In separater Fritteuse gebraten, mit grobem Salz","it":"Fritti in friggitrice separata, con sale grosso"},"p":"7,00","a":[],"v":true}]},
+  {"t":{"es":"Principales","en":"Main courses","fr":"Plats","de":"Hauptgerichte","it":"Secondi piatti"},"platos":[
+   {"n":{"es":"Arroz negro con sepia","en":"Black rice with cuttlefish","fr":"Riz noir à la seiche","de":"Schwarzer Reis mit Sepia","it":"Riso nero con seppia"},"d":{"es":"Con alioli. Precio por persona","en":"With aioli. Price per person","fr":"Avec aïoli. Prix par personne","de":"Mit Aioli. Preis pro Person","it":"Con aioli. Prezzo a persona"},"p":"16,00","a":["huevo","moluscos","pescado"]},
+   {"n":{"es":"Bacalao con tomate","en":"Cod in tomato sauce","fr":"Morue à la tomate","de":"Kabeljau in Tomatensauce","it":"Baccalà al pomodoro"},"d":{"es":"Tomate frito casero y pimiento asado","en":"Homemade tomato sauce and roast pepper","fr":"Sauce tomate maison et poivron rôti","de":"Hausgemachte Tomatensauce und geröstete Paprika","it":"Salsa di pomodoro fatta in casa e peperone arrosto"},"p":"17,50","a":["pescado"]},
+   {"n":{"es":"Carrilleras al vino tinto","en":"Pork cheeks in red wine","fr":"Joues de porc au vin rouge","de":"Schweinebäckchen in Rotwein","it":"Guance di maiale al vino rosso"},"d":{"es":"Con puré de patata","en":"With mashed potato","fr":"Avec purée de pommes de terre","de":"Mit Kartoffelpüree","it":"Con purè di patate"},"p":"15,50","a":["apio","leche","sulfitos"]},
+   {"n":{"es":"Berenjena asada con miel","en":"Roast aubergine with honey","fr":"Aubergine rôtie au miel","de":"Geröstete Aubergine mit Honig","it":"Melanzana arrosto al miele"},"d":{"es":"Tahini y almendra tostada","en":"Tahini and toasted almonds","fr":"Tahini et amandes grillées","de":"Tahini und geröstete Mandeln","it":"Tahina e mandorle tostate"},"p":"12,00","a":["frutos","sesamo"],"v":true}]},
+  {"t":{"es":"Postres","en":"Desserts","fr":"Desserts","de":"Nachspeisen","it":"Dolci"},"platos":[
+   {"n":{"es":"Torrija con helado","en":"Spanish French toast with ice cream","fr":"Pain perdu à l’espagnole et glace","de":"Spanische Arme Ritter mit Eis","it":"Torrija (pane fritto dolce) con gelato"},"d":{"es":"Helado de vainilla","en":"Vanilla ice cream","fr":"Glace à la vanille","de":"Vanilleeis","it":"Gelato alla vaniglia"},"p":"6,50","a":["gluten","huevo","leche"],"v":true},
+   {"n":{"es":"Naranja con canela","en":"Orange with cinnamon","fr":"Orange à la cannelle","de":"Orange mit Zimt","it":"Arancia alla cannella"},"d":{"es":"Fruta fresca y aceite de oliva","en":"Fresh fruit and olive oil","fr":"Fruit frais et huile d’olive","de":"Frisches Obst und Olivenöl","it":"Frutta fresca e olio d’oliva"},"p":"4,50","a":[],"v":true}]}
+ ]
+}
