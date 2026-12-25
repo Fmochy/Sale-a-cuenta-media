@@ -6,3 +6,7 @@
 4. `python3 venta/material.py "Nombre" "Teléfono"` genera el folleto y la foto del anuncio.
 
 Este repositorio es público: los datos de clientes y `salida/` están en `.gitignore`.
+
+## Web de autoservicio
+
+En `web/`: el bar se hace la carta solo y paga al publicarla. Ver `web/README.md`.

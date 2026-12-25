@@ -1,0 +1,10 @@
+{
+  "name": "carta-en-cinco",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  // Los datos de Gumroad y del titular se ponen en el panel de Cloudflare; esto evita que cada despliegue los borre.
+  "keep_vars": true,
+  "assets": { "directory": "./publico", "binding": "ASSETS" },
+  // Sin id a propósito: Cloudflare crea el almacén en el primer despliegue.
+  "kv_namespaces": [{ "binding": "CARTAS" }]
+}

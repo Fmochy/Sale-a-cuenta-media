@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITULO__</title>
+<meta name="description" content="Carta de __TITULO__ en cinco idiomas, con filtro de alérgenos."><link rel="stylesheet" href="__ORIGEN__/fuentes.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10141f);--ink:light-dark(#17181c,#f3f4f8);--mut:light-dark(#555b68,#b4bac8);--lin:light-dark(#d5d9e2,#333b4e);--col:light-dark(__COLOR__,#9dbbff);--ac:light-dark(__ACENTO__,#ff8a78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.4 'Alegreya Sans',system-ui,sans-serif;overflow-x:clip;font-variant-numeric:lining-nums}
+.az{height:clamp(110px,24vw,190px);background:url(__AZULEJO__) center/clamp(55px,9.5vw,95px)}
+main,.cab{max-width:760px;margin:auto;padding:0 20px}h1,h2{font-family:Alegreya,Georgia,serif;font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,9vw,56px);color:var(--col);margin:22px 0 6px}h2{font-size:30px;color:var(--ac);margin:38px 0 6px}p{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0}button{font:700 16px 'Alegreya Sans',system-ui,sans-serif;min-height:44px;padding:0 15px;border-radius:22px;border:1.5px solid var(--lin);background:none;color:var(--ink);cursor:pointer;flex:none}
+button[aria-pressed=true]{background:__COLOR__;border-color:__COLOR__;color:#fff}#alg button[aria-pressed=true]{background:#b3200f;border-color:#b3200f;text-decoration:line-through}button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.f{border-block:1.5px solid var(--lin);margin-top:8px;padding:16px 0 12px}.f h2{font-size:22px;color:var(--ink);margin:0}#alg{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 4px}#n{min-height:44px;display:flex;align-items:center;gap:12px;font-weight:700}
+article{padding:14px 0;border-bottom:1px solid var(--lin)}article>div{display:flex;justify-content:space-between;gap:16px;font-size:21px;font-weight:800;line-height:1.2}article span{white-space:nowrap}article p{color:var(--mut)}article .c{font-size:16px;color:var(--ink);margin-top:3px}
+article.no{opacity:.42}article.no strong{text-decoration:line-through}footer{padding:28px 0 48px;color:var(--mut);display:grid;gap:8px}footer b{color:var(--ink)}.h{padding:0 0 32px;font-size:15px}.h a{color:var(--mut)}
+</style></head><body><div class="az" role="presentation"></div><div class="cab"><h1 id="nom"></h1><p id="lema"></p><div class="row" id="idi" role="group" aria-label="Idioma / Language"></div></div>
+<main><div class="f"><h2 id="tf"></h2><div id="alg" role="group" aria-labelledby="tf"></div><div id="n" aria-live="polite"></div></div><div id="lista"></div><footer id="pie"></footer><p class="h"><a href="__ORIGEN__/" target="_blank" rel="noopener">__MARCA__</a></p></main>
+<script>{
+const D=__DATOS__,$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nav=(navigator.language||'es').slice(0,2);let l=nav in D.l?nav:'es';const no=new Set();
+const platos=D.c.secciones.flatMap(s=>s.platos),usados=Object.keys(D.a).filter(a=>platos.some(p=>p.a.includes(a))),mal=p=>p.a.some(a=>no.has(a));
+function pinta(){const t=k=>esc(D.t[k][l]);document.documentElement.lang=l;$('nom').textContent=D.c.nombre;$('lema').textContent=D.c.lema[l];$('tf').textContent=D.t.filtro[l];
+$('idi').innerHTML=Object.entries(D.l).map(([k,v])=>`<button data-l="${k}" lang="${k}" aria-pressed="${k===l}">${v}</button>`).join('');
+$('alg').innerHTML=usados.map(a=>`<button data-a="${a}" aria-pressed="${no.has(a)}">${esc(D.a[a][l])}</button>`).join('');
+$('n').innerHTML=no.size?`<span>${platos.filter(p=>!mal(p)).length} ${t('quedan')}</span><button data-x>${t('borrar')}</button>`:'';
+$('lista').innerHTML=D.c.secciones.map(s=>`<section><h2>${esc(s.t[l])}</h2>${s.platos.map(p=>`<article class="${mal(p)?'no':''}"><div><strong>${esc(p.n[l])}</strong><span>${esc(p.p)}${/\d$/.test(p.p)?' €':''}</span></div>${p.d?`<p>${esc(p.d[l])}</p>`:''}<p class="c">${p.v?t('veg')+'. ':''}${p.pend?'Alérgenos sin revisar':p.a.length?t('contiene')+': '+p.a.map(a=>esc(D.a[a][l])).join(', '):t('sin')}</p></article>`).join('')}</section>`).join('');
+$('pie').innerHTML=`<b>${t('aviso')}</b><span>${t('iva')}</span><span>${[D.c.direccion,D.c.telefono].filter(Boolean).map(esc).join(' · ')}</span>${D.ej?`<span>${t('ejemplo')}</span>`:''}`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const{l:x,a}=b.dataset;if(x)l=x;else if(a)no.has(a)?no.delete(a):no.add(a);else no.clear();const y=x?`[data-l=${x}]`:a?`[data-a=${a}]`:'#alg button';pinta();document.querySelector(y)?.focus({preventScroll:true})});pinta()}</script></body></html>

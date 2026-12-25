@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hacer mi carta: vista previa y alérgenos gratis | Carta en Cinco</title>
+<meta name="description" content="Pega la carta de tu bar, marca los alérgenos y mira cómo queda en cinco idiomas. Imprime gratis la carta A4 y la tabla de alérgenos."><link rel="stylesheet" href="/fuentes.css"><link rel="stylesheet" href="/estilo.css"></head><body>
+<header class="barra"><a class="marca" href="/">Carta en Cinco</a><nav><a href="/platos-traducidos">Platos traducidos</a><a href="/alergenos-restaurante">Alérgenos</a></nav></header>
+<main class="ancho"><h1>Tu carta</h1><p class="nota" id="guardado">Se guarda sola en este navegador. Nadie la ve hasta que la publiques.</p>
+<div class="editor"><div>
+<section><h2>Pégala de una vez</h2><p>Un plato por línea, con el precio al final. Las líneas sin precio son títulos de sección.</p>
+<label>Texto de la carta<textarea id="pegar" rows="7" placeholder="Para picar&#10;Croquetas de jamón 9,50&#10;Patatas bravas 6,00&#10;Postres&#10;Flan casero 4,50"></textarea></label>
+<p class="acc"><button id="importar">Añadir a la carta</button></p><div id="importado" aria-live="polite"></div></section>
+<section><h2>El local</h2><div class="dos" id="local"></div></section>
+<section><h2>Secciones y platos</h2><p>Marca los alérgenos con tus recetas y las fichas de tus proveedores delante. La web no los sugiere, porque no sabe qué lleva tu cocina.</p><div id="secciones"></div><p class="acc"><button id="mas-sec">Añadir sección</button></p></section>
+<section><h2>Imprimir gratis</h2><p>Se abre lista para imprimir o para guardar como PDF.</p><p class="acc"><button data-imp="papel">Carta en A4</button><button data-imp="matriz">Tabla de alérgenos</button></p><div id="imp-aviso" aria-live="polite"></div></section>
+<section id="publicar"><h2>Publicar con QR</h2><div id="venta"></div>
+<label>Clave de compra<input id="licencia" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"></label>
+<p class="nota">Guarda la clave: también sirve para cambiar la carta más adelante, desde cualquier aparato.</p>
+<p class="acc"><button class="pri" id="publica">Publicar la carta</button><button id="carga">Traer mi carta publicada</button></p><div id="resultado" aria-live="polite"></div></section>
+</div><aside class="lado"><div class="movil"><iframe id="previa" title="Vista previa de tu carta" sandbox="allow-scripts"></iframe></div><p class="nota">Vista previa: prueba los idiomas.</p></aside></div></main>
+<footer class="pie"><a href="/aviso-legal">Aviso legal y privacidad</a><span>Esta web no usa cookies.</span></footer>
+<script src="/lib/qrcode.js"></script><script type="module" src="/crear.js"></script></body></html>
